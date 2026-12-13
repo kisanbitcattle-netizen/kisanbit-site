@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KisanBit</title>
+<meta name="description" content="KisanBit app">
+<style>
+:root{--navy:#2b3a61;--gold:#dea03b;--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--muted:#5b6478;--border:#e1e4ee;--danger:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#10141f;--card:#182033;--ink:#e8ebf4;--muted:#a3adc4;--border:#2a344e;--navy:#9fb4ee;--gold:#f0b85a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Telugu","Noto Sans Devanagari",sans-serif}
+header{background:#2b3a61;color:#fff;padding:14px 16px}
+header .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px}
+header img{width:36px;height:36px;border-radius:9px}
+header b{font-size:20px;letter-spacing:.2px}
+main{max-width:760px;margin:0 auto;padding:18px 16px 40px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin:14px 0}
+h1{font-size:26px;line-height:1.25;margin:6px 0 6px;color:var(--navy)}
+h2{font-size:18px;margin:0 0 8px;color:var(--navy)}
+p{margin:8px 0}li{margin:6px 0}ul,ol{padding-left:22px;margin:8px 0}
+.muted{color:var(--muted);font-size:14px}
+.langs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.langs button{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.langs button[aria-pressed=true]{background:#2b3a61;color:#fff;border-color:#2b3a61}
+.btn{display:inline-block;background:var(--gold);color:#2b3a61;font-weight:800;text-decoration:none;padding:13px 20px;border-radius:12px;margin:8px 0}
+.warn{border-left:4px solid var(--gold);padding-left:12px}
+a{color:var(--navy)}
+footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:14px}
+.lang{display:none}.lang.on{display:block}
+.links{display:flex;gap:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><div class="in"><img src="kisanbit-logo.png" alt="" onerror="this.remove()"><b>KisanBit</b></div></header>
+<main>
+<div class="langs" role="group" aria-label="Language"><button type="button" data-l="en" aria-pressed="false">English</button><button type="button" data-l="te" aria-pressed="false">తెలుగు</button><button type="button" data-l="hi" aria-pressed="false">हिन्दी</button></div>
+<div class="lang" data-lang="en"><h1>KisanBit</h1><p>Cattle tracking, crops, ponds and farm services for farmers.</p></div>
+<div class="lang" data-lang="te"><h1>KisanBit</h1><p>రైతుల కోసం పశువుల ట్రాకింగ్, పంటలు, చెరువులు మరియు వ్యవసాయ సేవలు.</p></div>
+<div class="lang" data-lang="hi"><h1>KisanBit</h1><p>किसानों के लिए पशु ट्रैकिंग, फसल, तालाब और खेती की सेवाएँ।</p></div>
+<div class="card"><p><a href="privacy-policy.html">Privacy Policy</a></p><p><a href="terms.html">Terms &amp; Conditions</a></p><p><a href="delete-account.html">Delete your account</a></p></div>
+</main>
+<footer>
+<div class="links"><a href="index.html">KisanBit</a><a href="delete-account.html">Delete account</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></div>
+<p>Contact: <a href="mailto:kisanbitcattle@gmail.com">kisanbitcattle@gmail.com</a></p>
+</footer>
+<script>
+(function(){
+  var langs=['en','te','hi'];
+  var q=(location.search.match(/[?&]lang=(en|te|hi)/)||[])[1];
+  var pick=q||((navigator.language||'en').slice(0,2));
+  if(langs.indexOf(pick)<0)pick='en';
+  function show(l){
+    document.documentElement.lang=l;
+    document.querySelectorAll('.lang').forEach(function(el){el.classList.toggle('on',el.getAttribute('data-lang')===l)});
+    document.querySelectorAll('.langs button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-l')===l))});
+  }
+  document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){show(b.getAttribute('data-l'))})});
+  show(pick);
+})();
+</script>
+</body>
+</html>
